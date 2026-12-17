@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conversor de Unidades | Projeto Integrador</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <header>
+      <h1>Conversor de Unidades</h1>
+      <p class="subtitle">Temperatura, distância e bases numéricas em um só lugar.</p>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="temperatura" type="button">Temperatura</button>
+      <button class="tab" data-tab="distancia" type="button">Distância</button>
+      <button class="tab" data-tab="bases" type="button">Bases Numéricas</button>
+    </nav>
+
+    <section class="converter">
+      <div class="field">
+        <label for="valor">Valor de entrada</label>
+        <input id="valor" type="text" placeholder="Digite o valor..." autocomplete="off" />
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="origem">De</label>
+          <select id="origem"></select>
+        </div>
+
+        <button id="inverter" class="btn-swap" type="button" title="Inverter unidades">⇄</button>
+
+        <div class="field">
+          <label for="destino">Para</label>
+          <select id="destino"></select>
+        </div>
+      </div>
+
+      <button id="converter" class="btn-primary" type="button">Converter</button>
+
+      <div id="resultado" class="result" aria-live="polite">
+        Digite um valor e clique em <strong>Converter</strong>.
+      </div>
+    </section>
+
+    <section class="history">
+      <div class="history-header">
+        <h2>Histórico recente</h2>
+        <button id="limpar-historico" class="btn-link" type="button">Limpar</button>
+      </div>
+      <ul id="lista-historico">
+        <li class="empty">Nenhuma conversão realizada ainda.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
