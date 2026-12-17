@@ -74,4 +74,80 @@ function converterBase(texto, deBase, paraBase) {
   return decimal.toString(Number(paraBase)).toUpperCase();
 }
 
+function atualizarHistorico(texto) {
+  historico.unshift(texto);
+  if (historico.length > 5) historico.pop();
+
+  listaHistorico.innerHTML = historico
+    .map((item) => `<li>${item}</li>`)
+    .join("");
+}
+
+function executarConversao() {
+  const bruto = inputValor.value.trim();
+  const de = selectOrigem.value;
+  const para = selectDestino.value;
+
+  if (!bruto) {
+    divResultado.textContent = "Por favor, digite um valor para converter.";
+    return;
+  }
+
+  let textoFinal = "";
+
+  if (abaAtual === "bases") {
+    const convertido = converterBase(bruto, de, para);
+    if (convertido === null) {
+      divResultado.textContent = `Valor inválido para a base ${de}.`;
+      return;
+    }
+    textoFinal = `${bruto.toUpperCase()} (base ${de}) = ${convertido} (base ${para})`;
+  } else {
+    const numero = Number(bruto.replace(",", "."));
+    if (Number.isNaN(numero)) {
+      divResultado.textContent = "Digite um número válido.";
+      return;
+    }
+
+    const res =
+      abaAtual === "temperatura"
+        ? converterTemperatura(numero, de, para)
+        : converterDistancia(numero, de, para);
+
+    const formatado = Number(res.toFixed(4));
+    textoFinal = `${numero} ${de} = ${formatado} ${para}`;
+  }
+
+  divResultado.innerHTML = `<strong>${textoFinal}</strong>`;
+  atualizarHistorico(textoFinal);
+}
+
+tabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    tabs.forEach((t) => t.classList.remove("active"));
+    tab.classList.add("active");
+    abaAtual = tab.dataset.tab;
+    carregarOpcoes(abaAtual);
+    inputValor.value = "";
+    divResultado.innerHTML = 'Digite um valor e clique em <strong>Converter</strong>.';
+  });
+});
+
+btnInverter.addEventListener("click", () => {
+  const temp = selectOrigem.value;
+  selectOrigem.value = selectDestino.value;
+  selectDestino.value = temp;
+});
+
+btnConverter.addEventListener("click", executarConversao);
+
+inputValor.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") executarConversao();
+});
+
+btnLimpar.addEventListener("click", () => {
+  historico.length = 0;
+  listaHistorico.innerHTML = '<li class="empty">Nenhuma conversão realizada ainda.</li>';
+});
+
 carregarOpcoes(abaAtual);
