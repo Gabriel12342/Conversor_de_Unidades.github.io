@@ -200,6 +200,13 @@ select:focus {
   text-align: center;
 }
 
+.footer {
+     margin-top: 20px;
+     text-align: center;
+     font-size: 0.8rem;
+     color: #64748b;
+   }
+
 @media (max-width: 480px) {
   .tabs {
     grid-template-columns: 1fr;
