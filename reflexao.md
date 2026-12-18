@@ -41,4 +41,4 @@ Neste projeto (**Conversor de Unidades**), dividimos as responsabilidades em 3 I
 O maior aprendizado para mim foi enxergar o Git não apenas como um "backup de código", mas como uma ferramenta de engenharia e colaboração. A combinação de commits pequenos e semânticos, Pull Requests revisados antes do merge e fechamento automático de Issues tornou o desenvolvimento em dupla muito mais organizado e seguro do que trocar arquivos manualmente.
 
 ### Gabriel Alves Faria (@Gabriel12342)
-*(A ser preenchido no próximo commit por @Gabriel12342.)*
+Trabalhar com Git e GitHub ao longo do curso mostrou na prática como organizar um projeto em equipe de verdade. Aprender a separar funcionalidades em branches, revisar código nos Pull Requests e publicar o resultado final direto no GitHub Pages deu muito mais segurança e profissionalismo ao nosso desenvolvimento.
